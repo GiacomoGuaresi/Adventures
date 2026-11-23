@@ -4,6 +4,7 @@ import type { Tipo } from '../dominio/tipi'
 import { EtichettaNuovo, NUOVO } from './EtichettaNuovo'
 import { Pallino } from './Pallino'
 import { indirizzi, type Rotta } from './rotta'
+import { testoVersione } from './versione'
 
 /** Da questa larghezza il menu è sempre aperto: la stessa soglia di `lg:`. */
 const SEMPRE_APERTO = '(min-width: 1024px)'
@@ -166,6 +167,7 @@ export function MenuLaterale({ aperto, corrente, avvisi = {}, onChiudi, tipoNuov
             Installa l'app
           </button>
         )}
+        <p className={`m-0 px-3 pt-2 text-xs text-testo-tenue tabular-nums ${onInstalla ? '' : 'mt-auto'}`}>{testoVersione()}</p>
       </nav>
     </>
   )
