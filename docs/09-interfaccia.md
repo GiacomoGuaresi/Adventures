@@ -4,7 +4,7 @@
 
 Stessa struttura di Grocery e Projects, con un colore diverso:
 - **intestazione piena** nel colore dell'app, con ☰ a sinistra e **+** (inserimento rapido) a destra. Accanto al **+**, e nel menu, la scritta si alterna ogni 5 secondi fra "Nuovo trekking" e "Nuova avventura", con quella nuova che sale dal basso: toccando si apre il form sul tipo che si legge in quel momento;
-- **menu laterale** a scomparsa, sempre aperto su schermi larghi: **Mappa**, **Trekking**, **Avventure**, **Installa l'app**;
+- **menu laterale** a scomparsa, sempre aperto su schermi larghi: **Mappa**, **Trekking**, **Avventure**, **Coupon**, poi i premi, **Installa l'app**;
 - stesso font e stesse icone Lucide;
 - solo **italiano** e solo **tema chiaro**.
 
@@ -37,6 +37,7 @@ Stesso sistema delle altre app: disegno Lucide **`compass`** (la bussola: prima 
 | **Mappa** (`#/`, pagina principale) | mappa a tutta pagina sotto l'intestazione; sopra galleggia una barra con ricerca e pulsante **Filtri** (pannello con "Mostra completati" e gli stessi filtri dell'elenco); zoom e scelta della mappa (Mappa, OpenStreetMap, Sentieri) in basso a destra, legenda in basso a sinistra; segnaposto a goccia da 22 px con l'icona del tipo (`mountain-snow`, `tent`), nomi da zoom 13, casa in un tondo panna, popup con i dettagli |
 | **Trekking** (`#/trekking`) e **Avventure** (`#/avventure`) | due elenchi fatti allo stesso modo, quello delle avventure senza dislivello e durata; il **+** apre il form sul tipo dell'elenco |
 | **Elenco** (com'è fatto ciascuno) | ricerca e pulsante **Filtri** sulla stessa riga, pannello con scelte rapide, filtri accesi come etichette sotto la barra con "N di M", tabella semplice ordinabile per colonna ([02](02-funzionalita.md#elenco)) |
+| **Coupon** (`#/coupon`) | ricerca e **Nuovo coupon** sulla stessa riga, "Mostra usati", elenco a righe: cerchio per segnare usato, badge della scadenza (rosso scaduto o oggi, sole entro 30 giorni, ghiaccio più in là), nome che apre la modifica, fornitore, "Usato il … per …", freccia per le note; modifica ed elimina a destra da tablet in su, nel form sul telefono ([02](02-funzionalita.md#coupon-e-cofanetti)) |
 | **Dettagli** | scheda in sola lettura, foglio dal basso sul telefono, con Modifica e Trekking completato (o Avventura completata) / Togli completato in fondo |
 | **Inserimento / modifica** | form a schermo intero sul telefono, con la scelta Trekking / Avventura in cima, a gruppi (Dove, Quanto, Link, Note; senza Quanto per le avventure), tastiere numeriche, un campo per link, Salva sempre in vista, "Elimina trekking" in fondo in modifica ([02](02-funzionalita.md#inserimento-rapido)) |
 | **Completamento** | form a schermo intero sul telefono: Quando e i numeri veri, poi la Relazione con Salta; salvato, la cerimonia in un foglio dal basso con "Vedi la catena" o "Vedi il passaporto" ([02](02-funzionalita.md#completamento-e-premi)) |
@@ -53,5 +54,5 @@ Solo CSS e SVG, come la Foresta di Projects; con "riduci movimento" tutto compar
 - `timbra`: il timbro cade dall'alto ruotando e rimbalza appena; `inchiostro` è lo schizzo che si allarga e sparisce.
 - `alone` e `scintilla`, presi dalla Foresta, per le cime di oggi.
 - Le cime e i timbri già visti si ricordano nel browser (`adventures_catena_viste`, `adventures_timbri_visti`): compaiono con l'animazione solo i nuovi.
-- Finché ci sono cime o timbri non ancora visti, nel menu accanto a **Catena** e **Passaporto** c'è un **pallino rosso col numero** di quanti ne compariranno, e sul ☰ dell'intestazione (sul telefono) il totale; batte piano ogni tanto. Sparisce aprendo la pagina.
+- Finché ci sono cime o timbri non ancora visti, nel menu accanto a **Catena** e **Passaporto** c'è un **pallino rosso col numero** di quanti ne compariranno (accanto a **Coupon**, quanti sono scaduti o scadono entro 30 giorni), e sul ☰ dell'intestazione (sul telefono) il totale; batte piano ogni tanto. Sparisce aprendo la pagina.
 

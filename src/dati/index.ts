@@ -11,6 +11,7 @@ import { PhotonLuoghi, type RicercaLuoghi } from './luoghi'
 import { fetchPaziente } from './orologio'
 import { OpenRouteService, type CalcoloPercorsi } from './percorsi'
 import { AttivitaSupabase } from './attivita'
+import { CouponSupabase } from './coupon'
 
 export type { Accesso, EsitoAccesso } from './accesso'
 export type { ImpostazioniSupabase } from './impostazioni'
@@ -19,10 +20,12 @@ export type { AperturaLink } from './linkMappe'
 export type { RicercaLuoghi } from './luoghi'
 export type { CalcoloPercorsi } from './percorsi'
 export type { AttivitaSupabase } from './attivita'
+export type { CouponSupabase } from './coupon'
 
 let connessione: {
   accesso: Accesso
   attivita: AttivitaSupabase
+  coupon: CouponSupabase
   impostazioni: ImpostazioniSupabase
   linkMappe: AperturaLink
   komoot: LetturaKomoot
@@ -53,6 +56,7 @@ function connetti() {
   connessione = {
     accesso: new AccessoSupabase(client, email),
     attivita: new AttivitaSupabase(client),
+    coupon: new CouponSupabase(client),
     impostazioni: new ImpostazioniSupabase(client),
     linkMappe: new LinkMappeSupabase(client),
     komoot: new KomootSupabase(client),
@@ -68,6 +72,11 @@ export function accesso(): Accesso {
 /** Le query sui trekking. */
 export function attivita(): AttivitaSupabase {
   return connetti().attivita
+}
+
+/** Le query sui coupon e i cofanetti regalo. */
+export function coupon(): CouponSupabase {
+  return connetti().coupon
 }
 
 /** Le impostazioni: per ora la sola posizione di casa. */

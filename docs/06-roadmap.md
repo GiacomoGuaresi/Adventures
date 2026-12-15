@@ -257,6 +257,15 @@ Ogni giro completato deve dare una soddisfazione, come la Foresta in Projects ([
   - [x] Edge Function pubblicata sul progetto Supabase (2026-11-02, `supabase functions deploy adventures-komoot --use-api`)
   - [ ] Provato sul telefono: app reinstallata (il manifest cambia), Condividi da Komoot → form riempito → salvato
 
+- [ ] **37 · Coupon e cofanetti** ([02](02-funzionalita.md#coupon-e-cofanetti))
+  - [x] `016_coupon.sql`: la tabella `coupon`, con il collegamento all'attività
+  - [x] Logica con i test: `coupon.ts` (scadenza, ordine, ricerca, pallino)
+  - [x] Pagina Coupon con la voce nel menu, form, "Segna usato" col giro, "Togli usato", sezione Coupon nei dettagli del giro
+  - [x] `017_coupon_da_projects.sql`: copia dei coupon aperti del gruppo "Wonderbox/Coupon" di Projects
+  - [x] `016` e `017` applicati in produzione il 2026-12-15 (con la Management API: Grocery non era più collegata), 9 coupon importati
+  - [ ] Righe "Wonderbox/Coupon" cancellate da Projects, dopo il controllo
+  - [ ] Provato sull'app online: coupon nuovo, usato per un'avventura, visto nei dettagli, tolto
+
 ## Più avanti, se servirà
 - [ ] Posizione GPS: distanza dalla posizione attuale e puntino sulla mappa
 - [ ] Google Places al posto di Photon

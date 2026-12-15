@@ -1,5 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Compass, Menu, Plus, X } from 'lucide-react'
+import { daUsarePresto, fornitori, usatiIn } from '../dominio/coupon'
+import { oggi } from '../dominio/completamento'
 import { percorsi } from '../dati'
 import { delTipo, quantiCompletati, visibili } from '../dominio/elenco'
 import {
@@ -17,7 +19,7 @@ import { mancanti } from '../dominio/percorsi'
 import { cerca } from '../dominio/ricerca'
 import { nellaStagione, stagioneCorrente, type Stagione } from '../dominio/stagioni'
 import { TESTI } from '../dominio/tipo'
-import type { Attivita, CampiAttivita, Tipo } from '../dominio/tipi'
+import type { Attivita, CampiAttivita, Coupon, Tipo } from '../dominio/tipi'
 import { BarraMappa } from './BarraMappa'
 import { Conferma } from './Conferma'
 import { ModaleDettagli } from './ModaleDettagli'
@@ -29,6 +31,9 @@ import { MenuLaterale } from './MenuLaterale'
 import { Pallino } from './Pallino'
 import { ModaleAttivita } from './ModaleAttivita'
 import { ModaleCompletamento } from './ModaleCompletamento'
+import { ModaleCoupon } from './ModaleCoupon'
+import { ModaleUsato } from './ModaleUsato'
+import { PaginaCoupon } from './PaginaCoupon'
 import { PaginaCatena } from './catena/PaginaCatena'
 import { PaginaPassaporto } from './passaporto/PaginaPassaporto'
 import { PaginaStatistiche } from './PaginaStatistiche'
@@ -37,6 +42,7 @@ import { useCasa } from './useCasa'
 import { indirizzi, tipoDellaRotta, useRotta } from './rotta'
 import { installa, useInstallazione } from './installazione'
 import { useAttivita } from './useAttivita'
+import { useCoupon } from './useCoupon'
 import { VISTE_CATENA, VISTI_TIMBRI, useDaVedere } from './visti'
 import { montagne } from '../dominio/catena'
 import { pagine } from '../dominio/timbri'
@@ -121,6 +127,15 @@ export function App() {
   const { stato, ricarica, crea, aggiorna, segnaCompletato, elimina, calcolaViaggi, luoghiTolti, chiudiLuoghiTolti } =
     useAttivita()
   const casa = useCasa()
+  const couponApp = useCoupon()
+  const statoCoupon = couponApp.stato
+  /** I coupon (docs/02-funzionalita.md): il form, l'uso, il togli usato e l'eliminazione. */
+  const [nuovoCoupon, setNuovoCoupon] = useState(false)
+  const [couponDaModificare, setCouponDaModificare] = useState<Coupon | null>(null)
+  const [couponDaUsare, setCouponDaUsare] = useState<Coupon | null>(null)
+  const [couponDaTogliere, setCouponDaTogliere] = useState<Coupon | null>(null)
+  const [couponDaEliminare, setCouponDaEliminare] = useState<Coupon | null>(null)
+  const [erroreCoupon, setErroreCoupon] = useState<string | null>(null)
   const statoInstallazione = useInstallazione()
   /** Quanti tempi di viaggio mancano all'apertura: se più di zero compare il popup. */
   const [daRicalcolare, setDaRicalcolare] = useState(0)
@@ -176,11 +191,15 @@ export function App() {
    */
   const idCime = useMemo(() => montagne(esistenti).map((m) => m.id), [esistenti])
   const idTimbri = useMemo(() => pagine(esistenti, casa).flatMap((p) => p.timbri.map((t) => t.id)), [esistenti, casa])
+  /** I coupon tutti insieme, anche fuori dalla loro pagina. */
+  const tuttiCoupon = statoCoupon.fase === 'pronto' ? statoCoupon.coupon : []
   const avvisi = {
     catena: useDaVedere(VISTE_CATENA, idCime),
     passaporto: useDaVedere(VISTI_TIMBRI, idTimbri),
+    /** Scaduti o in scadenza entro un mese: il pallino resta finché non si usano. */
+    coupon: daUsarePresto(tuttiCoupon, oggi()),
   }
-  const quantiAvvisi = avvisi.catena + avvisi.passaporto
+  const quantiAvvisi = avvisi.catena + avvisi.passaporto + avvisi.coupon
 
   const apriDettagli = (t: Attivita) => setInDettaglio(t.id)
 
@@ -203,6 +222,34 @@ export function App() {
     }
   }
 
+  const cambiaUsato = (c: Coupon) => {
+    setErroreCoupon(null)
+    if (c.usato_il !== null) setCouponDaTogliere(c)
+    else setCouponDaUsare(c)
+  }
+
+  const confermaTogliUsato = async () => {
+    if (!couponDaTogliere) return
+    setErroreCoupon(null)
+    try {
+      await couponApp.segnaUsato(couponDaTogliere.id, null)
+      setCouponDaTogliere(null)
+    } catch (e) {
+      setErroreCoupon((e as Error).message)
+    }
+  }
+
+  const confermaEliminaCoupon = async () => {
+    if (!couponDaEliminare) return
+    setErroreCoupon(null)
+    try {
+      await couponApp.elimina(couponDaEliminare.id)
+      setCouponDaEliminare(null)
+    } catch (e) {
+      setErroreCoupon((e as Error).message)
+    }
+  }
+
   const chiudiEliminazione = () => {
     setDaEliminare(null)
     setErroreEliminazione(null)
@@ -213,6 +260,7 @@ export function App() {
     setErroreEliminazione(null)
     try {
       await elimina(daEliminare.id)
+      couponApp.staccaAttivita(daEliminare.id)
       setDaEliminare(null)
     } catch (e) {
       setErroreEliminazione((e as Error).message)
@@ -237,14 +285,21 @@ export function App() {
         </button>
         <Compass className="size-[22px] shrink-0 text-sole" aria-hidden="true" />
         <h1 className="ml-1 text-lg font-semibold tracking-[0.01em]">Adventures</h1>
+        {/* Sui coupon il "+" fa un coupon: lì un trekking non c'entra. */}
         <button
           className="ml-auto flex min-h-9 items-center gap-1.5 rounded-[11px] px-2.5 font-semibold hover:bg-montagna-scura active:bg-montagna-scura"
           type="button"
-          aria-label={NUOVO}
-          onClick={apriProposto}
+          aria-label={rotta === 'coupon' ? 'Nuovo coupon' : NUOVO}
+          onClick={rotta === 'coupon' ? () => setNuovoCoupon(true) : apriProposto}
         >
           <Plus className="size-[22px] shrink-0" aria-hidden="true" />
-          <EtichettaNuovo tipo={tipoProposto} className="max-[359px]:hidden" />
+          {rotta === 'coupon' ? (
+            <span className="max-[359px]:hidden" aria-hidden="true">
+              Nuovo coupon
+            </span>
+          ) : (
+            <EtichettaNuovo tipo={tipoProposto} className="max-[359px]:hidden" />
+          )}
         </button>
       </header>
       <MenuLaterale
@@ -288,6 +343,31 @@ export function App() {
           </p>
         )}
         {rotta === 'installa' && <Installa stato={statoInstallazione} />}
+        {rotta === 'coupon' && stato.fase === 'pronto' && statoCoupon.fase === 'caricamento' && (
+          <p className="mt-8 text-center text-testo-tenue">Carico…</p>
+        )}
+        {rotta === 'coupon' && stato.fase === 'pronto' && statoCoupon.fase === 'errore' && (
+          <p className="mt-8 px-3 text-center text-testo-tenue" role="alert">
+            {statoCoupon.messaggio}{' '}
+            <button type="button" className="font-semibold text-montagna-scura underline" onClick={() => void couponApp.ricarica()}>
+              Riprova
+            </button>
+          </p>
+        )}
+        {rotta === 'coupon' && stato.fase === 'pronto' && statoCoupon.fase === 'pronto' && (
+          <PaginaCoupon
+            coupon={statoCoupon.coupon}
+            attivita={stato.attivita}
+            onNuovo={() => setNuovoCoupon(true)}
+            onModifica={setCouponDaModificare}
+            onUsato={cambiaUsato}
+            onElimina={(c) => {
+              setErroreCoupon(null)
+              setCouponDaEliminare(c)
+            }}
+            onDettagliAttivita={apriDettagli}
+          />
+        )}
         {rotta === 'catena' && stato.fase === 'pronto' && <PaginaCatena attivita={stato.attivita} onDettagli={apriDettagli} />}
         {rotta === 'passaporto' && stato.fase === 'pronto' && <PaginaPassaporto attivita={stato.attivita} casa={casa} onDettagli={apriDettagli} />}
         {rotta === 'statistiche' && stato.fase === 'pronto' && <PaginaStatistiche attivita={stato.attivita} onDettagli={apriDettagli} />}
@@ -365,6 +445,7 @@ export function App() {
         <ModaleDettagli
           attivita={dettaglio}
           casa={casa}
+          coupon={usatiIn(tuttiCoupon, dettaglio)}
           onModifica={() => setDaModificare(dettaglio)}
           onCompletato={() => cambiaCompletato(dettaglio)}
           onChiudi={() => setInDettaglio(null)}
@@ -462,6 +543,77 @@ export function App() {
             <X className="size-4" aria-hidden="true" />
           </button>
         </div>
+      )}
+      {nuovoCoupon && (
+        <ModaleCoupon fornitori={fornitori(tuttiCoupon)} onSalva={couponApp.crea} onChiudi={() => setNuovoCoupon(false)} />
+      )}
+      {couponDaModificare && (
+        <ModaleCoupon
+          iniziale={{
+            nome: couponDaModificare.nome,
+            fornitore: couponDaModificare.fornitore,
+            scadenza: couponDaModificare.scadenza,
+            note: couponDaModificare.note,
+          }}
+          fornitori={fornitori(tuttiCoupon)}
+          onSalva={(campi) => couponApp.aggiorna(couponDaModificare.id, campi)}
+          onChiudi={() => setCouponDaModificare(null)}
+          onElimina={() => {
+            setErroreCoupon(null)
+            setCouponDaEliminare(couponDaModificare)
+            setCouponDaModificare(null)
+          }}
+        />
+      )}
+      {couponDaUsare && (
+        <ModaleUsato
+          coupon={couponDaUsare}
+          attivita={esistenti}
+          onSalva={(dati) => couponApp.segnaUsato(couponDaUsare.id, dati)}
+          onChiudi={() => setCouponDaUsare(null)}
+        />
+      )}
+      {couponDaTogliere && (
+        <Conferma
+          titolo="Togli usato"
+          conferma="Togli usato"
+          onConferma={() => void confermaTogliUsato()}
+          onAnnulla={() => {
+            setCouponDaTogliere(null)
+            setErroreCoupon(null)
+          }}
+        >
+          <p className="m-0">
+            <strong>{couponDaTogliere.nome}</strong> torna fra quelli da usare, e si perdono il giorno e il giro in cui è
+            stato usato.
+          </p>
+          {erroreCoupon && (
+            <p className="mt-2 mb-0 text-xs text-pericolo" role="alert">
+              {erroreCoupon}
+            </p>
+          )}
+        </Conferma>
+      )}
+      {couponDaEliminare && (
+        <Conferma
+          titolo="Elimina coupon"
+          conferma="Elimina"
+          pericolo
+          onConferma={() => void confermaEliminaCoupon()}
+          onAnnulla={() => {
+            setCouponDaEliminare(null)
+            setErroreCoupon(null)
+          }}
+        >
+          <p className="m-0">
+            Elimino <strong>{couponDaEliminare.nome}</strong>? Non si torna indietro.
+          </p>
+          {erroreCoupon && (
+            <p className="mt-2 mb-0 text-xs text-pericolo" role="alert">
+              {erroreCoupon}
+            </p>
+          )}
+        </Conferma>
       )}
       {daEliminare && (
         <Conferma

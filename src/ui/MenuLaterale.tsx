@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChartColumn, Download, Map, Mountain, MountainSnow, Plus, Stamp, Tent, X, type LucideIcon } from 'lucide-react'
+import { ChartColumn, Download, Gift, Map, Mountain, MountainSnow, Plus, Stamp, Tent, X, type LucideIcon } from 'lucide-react'
 import type { Tipo } from '../dominio/tipi'
 import { EtichettaNuovo, NUOVO } from './EtichettaNuovo'
 import { Pallino } from './Pallino'
@@ -13,6 +13,7 @@ const sezioni: { rotta: Rotta; etichetta: string; icona: LucideIcon }[] = [
   { rotta: 'mappa', etichetta: 'Mappa', icona: Map },
   { rotta: 'trekking', etichetta: 'Trekking', icona: MountainSnow },
   { rotta: 'avventure', etichetta: 'Avventure', icona: Tent },
+  { rotta: 'coupon', etichetta: 'Coupon', icona: Gift },
 ]
 
 /** I premi dei giri fatti, staccati dalle liste di quelli da fare. */
@@ -108,6 +109,7 @@ export function MenuLaterale({ aperto, corrente, avvisi = {}, onChiudi, tipoNuov
             <li key={rotta}>
               <a
                 href={indirizzi[rotta]}
+                aria-label={avvisi[rotta] ? `${etichetta}: ${avvisi[rotta]} in scadenza` : undefined}
                 aria-current={rotta === corrente ? 'page' : undefined}
                 onClick={onChiudi}
                 className="group flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-fondo active:bg-bordo aria-[current=page]:bg-ghiaccio aria-[current=page]:font-semibold aria-[current=page]:shadow-[inset_3px_0_0_var(--color-sole-scuro)]"
@@ -117,6 +119,7 @@ export function MenuLaterale({ aperto, corrente, avvisi = {}, onChiudi, tipoNuov
                   aria-hidden="true"
                 />
                 {etichetta}
+                {!!avvisi[rotta] && <Pallino numero={avvisi[rotta]} su="bianco" className="ml-auto" />}
               </a>
             </li>
           ))}

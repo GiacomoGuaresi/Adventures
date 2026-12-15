@@ -5,13 +5,13 @@
 
 import type { Attivita, Tipo } from './tipi'
 
-/** Rimette al suo posto il trekking cambiato, lasciando l'ordine com'è. */
-export function sostituisci(elenco: readonly Attivita[], cambiato: Attivita): Attivita[] {
+/** Rimette al suo posto la riga cambiata (attività o coupon), lasciando l'ordine com'è. */
+export function sostituisci<T extends { id: string }>(elenco: readonly T[], cambiato: T): T[] {
   return elenco.map((t) => (t.id === cambiato.id ? cambiato : t))
 }
 
-/** Toglie il trekking eliminato. */
-export function rimuovi(elenco: readonly Attivita[], id: string): Attivita[] {
+/** Toglie la riga eliminata. */
+export function rimuovi<T extends { id: string }>(elenco: readonly T[], id: string): T[] {
   return elenco.filter((t) => t.id !== id)
 }
 

@@ -62,3 +62,7 @@
 | 2026-11-02 | Komoot si legge dalla **pagina del giro** con una Edge Function (`adventures-komoot`): niente API pubblica, niente CORS. La pagina si costruisce dall'id, mai dal link ricevuto | deciso |
 | 2026-11-02 | Da Komoot: dislivello, durata a mezz'ore, partenza come luogo; **km, difficoltà e quota massima nelle note**, senza colonne nuove; un giro di sola andata lo dice nelle note e la durata non si raddoppia | deciso |
 | 2026-11-02 | Sulla mappa i segnaposto **sovrapposti o vicini si raggruppano** (raggio 36 px, `react-leaflet-cluster`): tondo col numero, a spicchi coi colori dei tipi; stesso punto → raggiera allo zoom massimo | deciso |
+| 2026-12-15 | I **coupon e cofanetti regalo** stanno in Adventures, in una pagina **Coupon**, e non più in Projects: sono esperienze da fare, non attività | deciso |
+| 2026-12-15 | Tabella a sé `coupon` con la **scadenza come colonna `date`** (in Projects era un tag nel titolo); fornitore e note in Markdown, niente colonne per codice o valore | deciso |
+| 2026-12-15 | Un coupon **usato** tiene il giorno e, facoltativo, il **giro** in cui è stato usato (`attivita_id`, `on delete set null`); gli usati spariscono con "Mostra usati" spento | deciso |
+| 2026-12-15 | Scadenza **vicina a 30 giorni** (non i 3 di Projects): un cofanetto va prenotato con anticipo. Pallino rosso nel menu per scaduti e vicini | deciso |

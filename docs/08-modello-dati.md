@@ -43,6 +43,28 @@ Se il percorso risulta impossibile, l'app svuota `luogo_nome`, `lat` e `lon`: il
 
 La **distanza in linea d'aria** non si salva: si calcola nel browser. Lo stesso vale per catena, timbri, traguardi e statistiche: si ricavano da `completato_il` e dai numeri `fatto_*`.
 
+## `adventures.coupon`
+
+Coupon, cofanetti regalo, carte regalo e ingressi già pagati, da usare prima che scadano ([02](02-funzionalita.md#coupon-e-cofanetti)).
+
+| Colonna | Tipo | Vincoli e note |
+|---|---|---|
+| `id` | `uuid` | chiave, `gen_random_uuid()` |
+| `nome` | `text` | obbligatorio, non vuoto |
+| `fornitore` | `text` | facoltativo, non vuoto (Smartbox, Wonderbox…) |
+| `scadenza` | `date` | facoltativa: vuota per quelli che non scadono |
+| `note` | `text` | Markdown, facoltativo: codice, link per prenotare, condizioni |
+| `usato_il` | `date` | il giorno in cui è stato usato; vuoto finché è da usare |
+| `attivita_id` | `uuid` | facoltativo, riferimento ad `attivita.id`, `on delete set null`: il giro in cui è stato usato |
+| `creato_il` | `timestamptz` | default `now()` |
+| `modificato_il` | `timestamptz` | aggiornato da trigger |
+
+Regole nel database:
+- `attivita_id` c'è solo da usato (`coupon_attivita_solo_usato`): "Togli usato" azzera tutti e due;
+- eliminando un'attività i suoi coupon restano usati, senza collegamento.
+
+Quanto manca alla scadenza e il pallino nel menu si calcolano nel browser.
+
 ## `adventures.impostazioni`
 
 Una sola riga.

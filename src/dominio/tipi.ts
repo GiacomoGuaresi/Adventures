@@ -69,3 +69,35 @@ export interface DatiCompletamento {
   /** La relazione: le note della scheda, sistemate col giro fatto davvero. */
   note: string | null
 }
+
+/** Le righe di `adventures.coupon` (docs/08-modello-dati.md): un cofanetto,
+ *  una carta regalo o un ingresso già pagato, da usare prima che scada. */
+export interface Coupon {
+  id: string
+  nome: string
+  fornitore: string | null
+  /** `AAAA-MM-GG`; `null` per quelli che non scadono. */
+  scadenza: string | null
+  /** Markdown, link compresi. */
+  note: string | null
+  /** Il giorno in cui è stato usato, `AAAA-MM-GG`; `null` finché è da usare. */
+  usato_il: string | null
+  /** Il trekking o l'avventura in cui è stato usato, se c'è: solo da usato. */
+  attivita_id: string | null
+  creato_il: string
+  modificato_il: string
+}
+
+/** Quello che si scrive nel form del coupon. */
+export interface CampiCoupon {
+  nome: string
+  fornitore: string | null
+  scadenza: string | null
+  note: string | null
+}
+
+/** Quello che si scrive quando si segna usato. */
+export interface DatiUso {
+  usato_il: string
+  attivita_id: string | null
+}

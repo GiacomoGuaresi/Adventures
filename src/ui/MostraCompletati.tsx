@@ -3,6 +3,8 @@ interface Props {
   /** Quanti sono completati: se sono zero l'interruttore non serve. */
   quanti: number
   onCambia: (acceso: boolean) => void
+  /** La scritta: "Mostra completati", o "Mostra usati" per i coupon. */
+  etichetta?: string
 }
 
 /**
@@ -10,7 +12,7 @@ interface Props {
  * spariscono dall'elenco, questo li fa ricomparire. La scelta resta sul
  * dispositivo, in un cookie.
  */
-export function MostraCompletati({ acceso, quanti, onCambia }: Props) {
+export function MostraCompletati({ acceso, quanti, onCambia, etichetta = 'Mostra completati' }: Props) {
   if (quanti === 0) return null
 
   return (
@@ -21,7 +23,7 @@ export function MostraCompletati({ acceso, quanti, onCambia }: Props) {
         checked={acceso}
         onChange={(evento) => onCambia(evento.target.checked)}
       />
-      Mostra completati ({quanti})
+      {etichetta} ({quanti})
     </label>
   )
 }

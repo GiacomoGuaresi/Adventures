@@ -122,6 +122,18 @@ La posizione di **casa** è un punto fisso salvato nel database ([04](04-sicurez
 - **Dettagli** apre la scheda in **sola lettura** (sul telefono un foglio che sale dal basso): luogo apribile in Google Maps, numeri, link, note, data di aggiunta. Da lì **Modifica** apre il form e **Trekking completato / Togli completato** cambia il completato; chiuso il form si torna ai dettagli aggiornati. La stessa scheda si apre toccando il nome nell'elenco.
 - **Casa** è segnata con un'icona propria.
 
+## Coupon e cofanetti
+
+Smartbox, Wonderbox, carte regalo, ingressi alle terme: esperienze già pagate, da prenotare prima che scadano. Prima stavano in Projects come attività del gruppo "Wonderbox/Coupon"; qui hanno una pagina loro, **Coupon** (`#/coupon`).
+
+- Ogni coupon ha un **nome**, un **fornitore** (facoltativo, suggerito fra quelli già scritti), una **scadenza** (facoltativa: vuota per quelli che non scadono) e le **note** in Markdown, dove vanno codice, link per prenotare e condizioni.
+- L'elenco parte dalla **scadenza più vicina**, con gli scaduti in cima; poi quelli senza scadenza, per nome. Ogni riga ha un badge: **rosso** se è scaduto o scade oggi, **giallo** se scade entro **30 giorni**, azzurro più in là ("Scade fra 12 giorni", "Scaduto ieri", "Scade il 25/01/2028").
+- **Segna usato** (il cerchio a sinistra) chiede il **giorno** (oggi di default, mai nel futuro) e, facoltativo, il **trekking o l'avventura** in cui è stato usato, prima i completati dal più recente. Il coupon usato dice "Usato il … per …", e il nome apre i dettagli del giro; nei dettagli del giro c'è la sezione **Coupon**.
+- Gli usati spariscono, a meno che non si accenda **Mostra usati**. **Togli usato** chiede conferma e perde il giorno e il collegamento.
+- La **ricerca** guarda nome, fornitore e note.
+- Nel menu, accanto a **Coupon**, il **pallino rosso** conta gli scaduti e quelli che scadono entro 30 giorni; resta finché non si usano, si spostano la scadenza o si eliminano.
+- Sulla pagina Coupon il **+** dell'intestazione fa un coupon nuovo.
+
 ## Completamento e premi
 
 Ogni giro fatto deve dare una piccola soddisfazione: i trekking diventano **montagne**, le avventure **timbri**, e tutti e due sbloccano **traguardi**. Tutto si calcola dall'elenco: si salvano solo la data e i numeri veri del giro.
