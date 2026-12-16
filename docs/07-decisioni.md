@@ -66,3 +66,5 @@
 | 2026-12-15 | Tabella a sé `coupon` con la **scadenza come colonna `date`** (in Projects era un tag nel titolo); fornitore e note in Markdown, niente colonne per codice o valore | deciso |
 | 2026-12-15 | Un coupon **usato** tiene il giorno e, facoltativo, il **giro** in cui è stato usato (`attivita_id`, `on delete set null`); gli usati spariscono con "Mostra usati" spento | deciso |
 | 2026-12-15 | Scadenza **vicina a 30 giorni** (non i 3 di Projects): un cofanetto va prenotato con anticipo. Pallino rosso nel menu per scaduti e vicini | deciso |
+| 2026-12-16 | La **Valigia** passa da Projects ad Adventures: riguarda i viaggi. Le tabelle **si spostano** di schema (`alter table … set schema`), non si copiano; in Projects la pagina sparisce | deciso |
+| 2026-12-16 | La stagione proposta dalla Valigia segue i **mesi interi**, come il filtro delle avventure, e non più gli equinozi: una sola idea di stagione nell'app | deciso |

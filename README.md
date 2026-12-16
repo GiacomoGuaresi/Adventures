@@ -13,6 +13,8 @@ Piccolo database delle cose da fare fuori casa, **trekking** e **avventure** (ra
 - **Tempo di viaggio in auto da casa** calcolato con openrouteservice al salvataggio, oppure scritto a mano; i mancanti si ricalcolano dal popup all'apertura. **Distanza in linea d'aria** da casa, calcolata nel browser
 - **Elenco** con ricerca per nome e filtri su dislivello, durata, distanza e tempo di viaggio; i completati si nascondono
 - **Mappa** con un segnaposto con l'icona per trekking (montagna blu) e per avventura (tenda terracotta), nomi da vicino, legenda, casa, le tessere di Stadia Maps, OpenStreetMap o OpenTopoMap e i dettagli in un popup; stessa ricerca e stessi filtri dell'elenco
+- **Coupon** e cofanetti regalo, con la scadenza e il giro in cui si usano
+- **Valigia**: la lista per fare la valigia, per giorni e tipo di viaggio, col meteo del posto, condivisa in tempo reale tra i telefoni
 - **Installabile** sulla schermata Home, come Grocery e Projects
 
 ## Per iniziare

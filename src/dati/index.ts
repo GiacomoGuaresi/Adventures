@@ -12,6 +12,7 @@ import { fetchPaziente } from './orologio'
 import { OpenRouteService, type CalcoloPercorsi } from './percorsi'
 import { AttivitaSupabase } from './attivita'
 import { CouponSupabase } from './coupon'
+import { ValigiaSupabase } from './valigia'
 
 export type { Accesso, EsitoAccesso } from './accesso'
 export type { ImpostazioniSupabase } from './impostazioni'
@@ -21,11 +22,13 @@ export type { RicercaLuoghi } from './luoghi'
 export type { CalcoloPercorsi } from './percorsi'
 export type { AttivitaSupabase } from './attivita'
 export type { CouponSupabase } from './coupon'
+export type { CambioValigia, StatoValigia, ValigiaSupabase } from './valigia'
 
 let connessione: {
   accesso: Accesso
   attivita: AttivitaSupabase
   coupon: CouponSupabase
+  valigia: ValigiaSupabase
   impostazioni: ImpostazioniSupabase
   linkMappe: AperturaLink
   komoot: LetturaKomoot
@@ -57,6 +60,7 @@ function connetti() {
     accesso: new AccessoSupabase(client, email),
     attivita: new AttivitaSupabase(client),
     coupon: new CouponSupabase(client),
+    valigia: new ValigiaSupabase(client),
     impostazioni: new ImpostazioniSupabase(client),
     linkMappe: new LinkMappeSupabase(client),
     komoot: new KomootSupabase(client),
@@ -77,6 +81,11 @@ export function attivita(): AttivitaSupabase {
 /** Le query sui coupon e i cofanetti regalo. */
 export function coupon(): CouponSupabase {
   return connetti().coupon
+}
+
+/** Le query sulla valigia, con l'ascolto in tempo reale. */
+export function valigia(): ValigiaSupabase {
+  return connetti().valigia
 }
 
 /** Le impostazioni: per ora la sola posizione di casa. */

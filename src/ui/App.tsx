@@ -20,6 +20,7 @@ import { cerca } from '../dominio/ricerca'
 import { nellaStagione, stagioneCorrente, type Stagione } from '../dominio/stagioni'
 import { TESTI } from '../dominio/tipo'
 import type { Attivita, CampiAttivita, Coupon, Tipo } from '../dominio/tipi'
+import { Avviso } from './Avviso'
 import { BarraMappa } from './BarraMappa'
 import { Conferma } from './Conferma'
 import { ModaleDettagli } from './ModaleDettagli'
@@ -34,6 +35,7 @@ import { ModaleCompletamento } from './ModaleCompletamento'
 import { ModaleCoupon } from './ModaleCoupon'
 import { ModaleUsato } from './ModaleUsato'
 import { PaginaCoupon } from './PaginaCoupon'
+import { PaginaValigia } from './PaginaValigia'
 import { PaginaCatena } from './catena/PaginaCatena'
 import { PaginaPassaporto } from './passaporto/PaginaPassaporto'
 import { PaginaStatistiche } from './PaginaStatistiche'
@@ -84,6 +86,8 @@ export function App() {
   const suMappa = rotta === 'mappa'
   /** Anche la Catena prende tutto lo spazio: si guarda soprattutto dal telefono. */
   const aTuttaPagina = suMappa || rotta === 'catena'
+  /** Installa e Valigia non aspettano l'elenco delle attività, né il suo errore. */
+  const conAttivita = rotta !== 'installa' && rotta !== 'valigia'
   /** Il tipo dell'elenco che si guarda: `null` sulla Mappa e su Installa. */
   const tipoPagina = tipoDellaRotta(rotta)
   const [menuAperto, setMenuAperto] = useState(false)
@@ -127,6 +131,9 @@ export function App() {
   const { stato, ricarica, crea, aggiorna, segnaCompletato, elimina, calcolaViaggi, luoghiTolti, chiudiLuoghiTolti } =
     useAttivita()
   const casa = useCasa()
+  /** L'errore di un salvataggio della Valigia, in un avviso che sparisce da solo. */
+  const [avviso, setAvviso] = useState<string | null>(null)
+  const chiudiAvviso = useCallback(() => setAvviso(null), [])
   const couponApp = useCoupon()
   const statoCoupon = couponApp.stato
   /** I coupon (docs/02-funzionalita.md): il form, l'uso, il togli usato e l'eliminazione. */
@@ -333,8 +340,8 @@ export function App() {
             : 'mx-auto w-full max-w-[1200px] flex-1 p-3 pb-[calc(12px+env(safe-area-inset-bottom))] lg:col-start-2'
         }
       >
-        {rotta !== 'installa' && stato.fase === 'caricamento' && <p className="mt-8 text-center text-testo-tenue">Carico…</p>}
-        {rotta !== 'installa' && stato.fase === 'errore' && (
+        {conAttivita && stato.fase === 'caricamento' && <p className="mt-8 text-center text-testo-tenue">Carico…</p>}
+        {conAttivita && stato.fase === 'errore' && (
           <p className="mt-8 px-3 text-center text-testo-tenue" role="alert">
             {stato.messaggio}{' '}
             <button type="button" className="font-semibold text-montagna-scura underline" onClick={() => void ricarica()}>
@@ -342,6 +349,7 @@ export function App() {
             </button>
           </p>
         )}
+        {rotta === 'valigia' && <PaginaValigia onAvviso={setAvviso} />}
         {rotta === 'installa' && <Installa stato={statoInstallazione} />}
         {rotta === 'coupon' && stato.fase === 'pronto' && statoCoupon.fase === 'caricamento' && (
           <p className="mt-8 text-center text-testo-tenue">Carico…</p>
@@ -544,6 +552,7 @@ export function App() {
           </button>
         </div>
       )}
+      {avviso && <Avviso messaggio={avviso} onChiudi={chiudiAvviso} />}
       {nuovoCoupon && (
         <ModaleCoupon fornitori={fornitori(tuttiCoupon)} onSalva={couponApp.crea} onChiudi={() => setNuovoCoupon(false)} />
       )}

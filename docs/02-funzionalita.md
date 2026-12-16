@@ -134,6 +134,16 @@ Smartbox, Wonderbox, carte regalo, ingressi alle terme: esperienze già pagate, 
 - Nel menu, accanto a **Coupon**, il **pallino rosso** conta gli scaduti e quelli che scadono entro 30 giorni; resta finché non si usano, si spostano la scadenza o si eliminano.
 - Sulla pagina Coupon il **+** dell'intestazione fa un coupon nuovo.
 
+## Valigia
+
+La lista per fare la valigia (`#/valigia`), arrivata da Projects il 2026-12-16. Com'è fatta: [09](09-interfaccia.md#valigia).
+
+- Un **wizard** chiede giorni, luogo, stagione, tipo di viaggio (mare, montagna, rifugio, città, campeggio) e poche risposte sì/no; da lì nasce la **lista**, con le quantità dei vestiti per i giorni.
+- Ogni voce è di **Jack**, di **Ale**, di tutti e due (una casella a testa) o **comune**; si possono **aggiungere voci** valide solo per quel viaggio.
+- **Meteo** del luogo, solo informativo: previsioni per i giorni vicini, clima tipico oltre i 16 giorni.
+- Viaggio, spunte e voci aggiunte stanno nel database, **sincronizzati in tempo reale** tra i telefoni. C'è una valigia sola alla volta: **Nuova valigia** la ricomincia.
+- Non è collegata ai trekking né alle avventure.
+
 ## Completamento e premi
 
 Ogni giro fatto deve dare una piccola soddisfazione: i trekking diventano **montagne**, le avventure **timbri**, e tutti e due sbloccano **traguardi**. Tutto si calcola dall'elenco: si salvano solo la data e i numeri veri del giro.

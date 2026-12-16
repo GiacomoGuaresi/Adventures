@@ -266,6 +266,13 @@ Ogni giro completato deve dare una soddisfazione, come la Foresta in Projects ([
   - [ ] Righe "Wonderbox/Coupon" cancellate da Projects, dopo il controllo
   - [ ] Provato sull'app online: coupon nuovo, usato per un'avventura, visto nei dettagli, tolto
 
+- [ ] **38 · Valigia da Projects** ([02](02-funzionalita.md#valigia))
+  - [x] `018_valigia_da_projects.sql`: tabelle e funzioni spostate nello schema `adventures`
+  - [x] Pagina, wizard, meteo e lista portati qui coi colori di Adventures, con i test; voce nel menu
+  - [x] Pagina tolta da Projects
+  - [x] `018` applicato in produzione il 2026-12-16
+  - [ ] Provato sull'app online: wizard, meteo, spunta vista su un altro telefono, "Nuova valigia"
+
 ## Più avanti, se servirà
 - [ ] Posizione GPS: distanza dalla posizione attuale e puntino sulla mappa
 - [ ] Google Places al posto di Photon

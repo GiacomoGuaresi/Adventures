@@ -13,6 +13,7 @@ flowchart LR
     G[(schema public<br/>tabelle Grocery)]
   end
   U -->|ricerca luoghi| PH[Photon<br/>photon.komoot.io]
+  U -->|meteo e luogo della Valigia| OM[Open-Meteo<br/>open-meteo.com]
   U -->|tempo di viaggio| ORS[openrouteservice]
   U -->|link brevi di Maps + JWT| EF[Edge Function<br/>adventures-link-mappe]
   EF -->|segue il redirect| GM[maps.app.goo.gl]
@@ -52,11 +53,13 @@ flowchart LR
 | UI | React 19 | |
 | Build | Vite, `base: '/Adventures/'` | |
 | Routing | hash router | niente problemi con le rotte profonde su GitHub Pages |
+| Tempo reale | Supabase Realtime, solo per la Valigia | due telefoni spuntano la stessa lista |
 | Stile | Tailwind CSS, come Projects | palette blu montagna, vedi [09](09-interfaccia.md) |
 | Icone | lucide-react | coerenza visiva con le altre app |
 | Markdown | react-markdown | solo la formattazione di base, niente checklist |
 | Mappa | Leaflet + react-leaflet, react-leaflet-cluster | tessere Stadia Maps Outdoors, OpenStreetMap e OpenTopoMap; gruppi dei segnaposto vicini con Leaflet.markercluster |
 | Ricerca luoghi | Photon | dietro un'interfaccia sostituibile |
+| Meteo della Valigia | Open-Meteo, anche per cercare il suo luogo | API pubblica senza chiave: partono solo il nome scritto e le coordinate scelte (`src/dati/meteo.ts`) |
 | Tempo di viaggio | openrouteservice (API Directions) | piano gratuito con chiave |
 | Dati e accesso | @supabase/supabase-js + @supabase/ssr | sessione nei cookie con percorso `/`, condivisa con le altre app |
 | PWA | vite-plugin-pwa | |

@@ -65,6 +65,44 @@ Regole nel database:
 
 Quanto manca alla scadenza e il pallino nel menu si calcolano nel browser.
 
+## `adventures.valigia`, `adventures.valigia_spunte` e `adventures.valigia_extra`
+
+La valigia condivisa tra i telefoni ([09](09-interfaccia.md#valigia)). Le voci stanno nel codice (`src/dominio/valigia.ts`); qui solo il viaggio scelto e le caselle spuntate. Le voci aggiunte a mano per un viaggio stanno in `valigia_extra`. Le tabelle sono nate in Projects (script 005, 010, 011, 014 e 015 di là) e si sono spostate qui con `018_valigia_da_projects.sql`.
+
+`valigia`: **una riga sola** (creata dallo script), si legge e si modifica soltanto.
+
+| Campo | Tipo | Vincoli / default | Note |
+|---|---|---|---|
+| id | boolean | PK, default `true`, sempre `true` | garantisce la riga unica |
+| giorni | smallint | 1–30, default 7 | |
+| tipi | text[] | NOT NULL, default `{}` | `mare`, `montagna`, `rifugio`, `citta`, `campeggio`; l'app ignora quelli che non conosce |
+| stagione | text | `primavera`, `estate`, `autunno`, `inverno` o NULL | NULL finché nessuno la sceglie: l'app usa la stagione di oggi |
+| opzioni | text[] | NOT NULL, default `{}` | le risposte accese del wizard: `bagno`, `escursioni`, `estero`, `auto`, `aereo`, `treno`, `cucina`, `elegante`, `sci`; l'app ignora quelle che non conosce. "Nuova valigia" le lascia |
+| luogo | text | 1–120 caratteri o NULL | dove si va, il nome scelto dalla ricerca di Open-Meteo; serve solo per il meteo. "Nuova valigia" lo svuota |
+| lat, lon | double precision | −90…90, −180…180 o NULL | le coordinate del luogo; `luogo`, `lat` e `lon` sono o tutti pieni o tutti NULL |
+| in_lista | boolean | NOT NULL, default `false` | passo del wizard: `false` scelta del viaggio, `true` lista |
+| modificata_il | timestamptz | trigger | |
+
+`valigia_spunte`: una riga per **casella spuntata**; spuntare inserisce, togliere la spunta elimina, così due telefoni che spuntano insieme non si sovrascrivono.
+
+| Campo | Tipo | Vincoli / default | Note |
+|---|---|---|---|
+| chiave | text | PK, `^[a-z0-9-]+(_[ja])?$` | l'id della voce per le comuni, `id_j` / `id_a` per Jack e Ale (`extra-<id>` per le voci aggiunte); l'app ignora quelle di voci che non ci sono più |
+| presa_il | timestamptz | default `now()` | |
+
+`valigia_extra`: una riga per **voce aggiunta a mano**, valida solo per questa valigia: "Nuova valigia" le cancella. Si aggiunge e si toglie, non si modifica; togliendola l'app toglie anche le sue spunte.
+
+| Campo | Tipo | Vincoli / default | Note |
+|---|---|---|---|
+| id | bigint | PK, identity | nelle spunte diventa `extra-<id>` |
+| etichetta | text | 1–80 caratteri, senza spazi in testa e in coda | |
+| di | text | `entrambi`, `jack`, `ale`, `comune`; default `entrambi` | di chi è, come le voci del catalogo |
+| creata_il | timestamptz | default `now()` | |
+
+Le tre tabelle sono nella pubblicazione **`supabase_realtime`**: i telefoni aperti ricevono subito spunte, voci aggiunte e cambi di viaggio.
+
+`adventures.nuova_valigia()` toglie le spunte, cancella le voci aggiunte e riporta la valigia alla scelta del viaggio, con la stagione di oggi e senza luogo, in una sola chiamata. `security invoker`, eseguibile solo da `authenticated`.
+
 ## `adventures.impostazioni`
 
 Una sola riga.

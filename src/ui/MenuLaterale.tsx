@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChartColumn, Download, Gift, Map, Mountain, MountainSnow, Plus, Stamp, Tent, X, type LucideIcon } from 'lucide-react'
+import { ChartColumn, Download, Gift, Luggage, Map, Mountain, MountainSnow, Plus, Stamp, Tent, X, type LucideIcon } from 'lucide-react'
 import type { Tipo } from '../dominio/tipi'
 import { EtichettaNuovo, NUOVO } from './EtichettaNuovo'
 import { Pallino } from './Pallino'
@@ -14,6 +14,7 @@ const sezioni: { rotta: Rotta; etichetta: string; icona: LucideIcon }[] = [
   { rotta: 'trekking', etichetta: 'Trekking', icona: MountainSnow },
   { rotta: 'avventure', etichetta: 'Avventure', icona: Tent },
   { rotta: 'coupon', etichetta: 'Coupon', icona: Gift },
+  { rotta: 'valigia', etichetta: 'Valigia', icona: Luggage },
 ]
 
 /** I premi dei giri fatti, staccati dalle liste di quelli da fare. */
